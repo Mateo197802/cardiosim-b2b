@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { CardiacRhythm, DisplayMode, GridMode, ECGStripResponse } from '../types/ecg';
 import { RHYTHMS_CATALOG, RHYTHM_CATEGORIES } from '../data/rhythmsData';
 import { apiService } from '../services/api';
@@ -65,10 +65,10 @@ export const LearningView: React.FC<LearningViewProps> = ({ initialRhythmId = 'n
     if (initialRhythmId) setSelectedRhythmId(initialRhythmId);
   }, [initialRhythmId]);
 
-  const handlePulse = () => {
+  const handlePulse = useCallback(() => {
     setIsPulsing(true);
     setTimeout(() => setIsPulsing(false), 120);
-  };
+  }, []);
 
   const filteredRhythms = RHYTHMS_CATALOG.filter((r: CardiacRhythm) => {
     const matchesCategory = selectedCategory === 'all' || r.category === selectedCategory;

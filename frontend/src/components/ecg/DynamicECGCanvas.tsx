@@ -17,19 +17,11 @@ export const DynamicECGCanvas: React.FC<DynamicCanvasProps> = ({
 }) => {
   const containerRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  const [width, setWidth] = useState<number>(800);
+  const onBeatPulseRef = useRef(onBeatPulse);
 
-  // Resize listener
   useEffect(() => {
-    const handleResize = () => {
-      if (containerRef.current) {
-        setWidth(containerRef.current.clientWidth);
-      }
-    };
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
+    onBeatPulseRef.current = onBeatPulse;
+  }, [onBeatPulse]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -43,10 +35,28 @@ export const DynamicECGCanvas: React.FC<DynamicCanvasProps> = ({
     let lastTime = performance.now();
     let simTime = 0;
 
+    const container = containerRef.current;
+    let canvasW = container?.clientWidth || 800;
+    if (canvasW < 200) canvasW = 800;
+    canvas.width = canvasW;
+    canvas.height = height;
+
+    const handleResize = () => {
+      if (container) {
+        const newW = container.clientWidth;
+        if (newW > 100 && Math.abs(newW - canvasW) > 10) {
+          canvasW = newW;
+          canvas.width = newW;
+          drawGrid(ctx, 0, newW);
+          sweepX = 0;
+        }
+      }
+    };
+    window.addEventListener('resize', handleResize);
+
     // Medical scale calibration:
     // 25 mm/s standard speed. On desktop, ~1 mm is ~3.78 px.
     // 6.0 seconds spans the entire width.
-    const sweepSpeedPxPerSec = width / 6.0;
     const pixelsPerMv = (height * 0.40) / 1.5; // ~1.5 mV fits in 40% height
 
     // Gaussian helper
@@ -450,24 +460,26 @@ export const DynamicECGCanvas: React.FC<DynamicCanvasProps> = ({
     };
 
     // Fill entire canvas initially
-    drawGrid(ctx, 0, width);
+    drawGrid(ctx, 0, canvas.width);
 
     let lastRPeakTrigger = 0;
 
     const render = (now: number) => {
+      const currentW = canvas.width;
       const dt = Math.min((now - lastTime) / 1000, 0.05); // cap at 50ms
       lastTime = now;
       simTime += dt;
 
+      const sweepSpeedPxPerSec = currentW / 6.0;
       const dx = sweepSpeedPxPerSec * dt;
       const nextX = sweepX + dx;
 
       // Erase ahead (phosphor sweep bar)
       const eraseWidth = Math.max(25, dx * 4);
       const eraseX = sweepX;
-      if (eraseX + eraseWidth > width) {
-        drawGrid(ctx, eraseX, width - eraseX);
-        drawGrid(ctx, 0, (eraseX + eraseWidth) - width);
+      if (eraseX + eraseWidth > currentW) {
+        drawGrid(ctx, eraseX, currentW - eraseX);
+        drawGrid(ctx, 0, (eraseX + eraseWidth) - currentW);
       } else {
         drawGrid(ctx, eraseX, eraseWidth);
       }
@@ -486,7 +498,9 @@ export const DynamicECGCanvas: React.FC<DynamicCanvasProps> = ({
       // Trigger audio beep and visual pulse
       if (isRPeak) {
         soundService.playRPeakBeep();
-        if (onBeatPulse) onBeatPulse();
+        if (onBeatPulseRef.current) {
+          onBeatPulseRef.current();
+        }
       }
 
       // Draw trace segment
@@ -496,10 +510,10 @@ export const DynamicECGCanvas: React.FC<DynamicCanvasProps> = ({
       ctx.lineCap = 'round';
       ctx.lineJoin = 'round';
 
-      if (nextX >= width) {
+      if (nextX >= currentW) {
         // Wrap around edge
         ctx.moveTo(sweepX, prevY);
-        ctx.lineTo(width, currentY);
+        ctx.lineTo(currentW, currentY);
         ctx.stroke();
 
         sweepX = 0;
@@ -519,15 +533,15 @@ export const DynamicECGCanvas: React.FC<DynamicCanvasProps> = ({
     animationFrameId = requestAnimationFrame(render);
 
     return () => {
+      window.removeEventListener('resize', handleResize);
       cancelAnimationFrame(animationFrameId);
     };
-  }, [rhythmId, gridMode, width, height, onBeatPulse]);
+  }, [rhythmId, gridMode, height]);
 
   return (
     <div ref={containerRef} className="relative w-full rounded-xl overflow-hidden ecg-paper-shadow border border-slate-200">
       <canvas
         ref={canvasRef}
-        width={width}
         height={height}
         className="block w-full h-[280px]"
       />
