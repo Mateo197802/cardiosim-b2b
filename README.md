@@ -1,183 +1,75 @@
-# CardioSim B2B: Sistema de Simulación Electrofisiológica ECG & Predicción Cardíaca
+# Análisis de señales electrocardiográficas sintéticas para la enseñanza de ritmos cardíacos
 
-[![Universidad](https://img.shields.io/badge/Universidad-Yachay%20Tech-blue.svg)](https://yachaytech.edu.ec/)
-[![Asignatura](https://img.shields.io/badge/Asignatura-Fisiolog%C3%ADa%20II%20%2F%20Ing.%20Biom%C3%A9dica-0284C7.svg)](#)
-[![Evaluación](https://img.shields.io/badge/Evaluaci%C3%B3n-Exam%2001-emerald.svg)](#)
-[![Estándar](https://img.shields.io/badge/Norma-AHA%20ACLS%20%2F%20ERC%202025-slate.svg)](#)
+**CardioSim B2B** · Fisiología II / Ingeniería Biomédica · Yachay Tech
 
-> **CardioSim B2B** es una plataforma web integral de grado médico empresarial desarrollada para la asignatura de **Fisiología II / Ingeniería Biomédica (Yachay Tech)**, diseñada bajo una estética clínica sobria, moderna y profesional (Light & Clean Clinical, con blancos puros, grises pizarra y azul marino, sin estéticas de videojuegos ni colores neón saturados).
+[Aplicación en GitHub Pages](https://mateo197802.github.io/cardiosim-b2b/) · [Repositorio privado de GitHub](https://github.com/Mateo197802/cardiosim-b2b)
 
----
+CardioSim B2B es un simulador web para estudiar la morfología y la temporalidad de señales de electrocardiograma (ECG) sintéticas en derivación II. Permite comparar patrones, practicar la medición de intervalos y reconocer ritmos en tiras de seis segundos. Incluye un ejercicio independiente de clasificación con variables cardiovasculares tabulares.
 
-## 🌟 Módulos del Sistema (Requerimientos Examen 01)
+## Módulos
 
-### 1. Ventana 1: LEARNING (Atlas Electrofisiológico Interactivo)
-- **Biblioteca Completa de 27 Ritmos Cardíacos (Lead II):**
-  - *Ritmos Sinusales (6):* Sinusal Normal (NSR), Bradicardia Sinusal, Taquicardia Sinusal, Arritmia Sinusal, Bloqueo de Salida Sinusal, Paro Sinusal.
-  - *Arritmias Auriculares (5):* Extrasístoles Auriculares (PAC), Taquicardia Supraventricular (SVT), Fibrilación Auricular (AFib), Flutter Auricular (AFlutter), Ritmo Marcapasos Auricular.
-  - *Bloqueos Auriculoventriculares (5):* Bloqueo AV 1° Grado, Bloqueo AV 2° Mobitz I (Wenckebach), Bloqueo AV 2° Mobitz II, Bloqueo AV 2° 2:1, Bloqueo AV 3° Completo.
-  - *Arritmias de la Unión (5):* Extrasístoles de la Unión (PJC), Ritmo de la Unión, Unión Acelerada, Taquicardia de la Unión, Marcapasos Errante.
-  - *Arritmias Ventriculares (6):* Extrasístoles Ventriculares (PVC), Idioventricular (IVR), IVR Acelerado, Taquicardia Ventricular (VTach), Fibrilación Ventricular (VFib), Marcapasos Ventricular (+ Asistolia).
-- **Doble Modalidad de Visualización:**
-  - *Barrido Dinámico (Dynamic Sweep):* Emulación de monitor hospitalario de telemetría a 25 mm/s y 60 FPS con barra de barrido y efecto de desvanecimiento de fósforo.
-  - *Tira Diagnóstica de 6 Segundos (Static Strip):* Registro completo con marcas a los 3 y 6 segundos para cálculo de frecuencia por la regla de los 6 segundos y pulso de calibración estándar (1 mV = 10 mm / 0.20 s).
-- **Audio Fisiológico Real:**
-  - Sintetizador con Web Audio API de tono senoidal hospitalario puro a 800 Hz sincronizado con el pico de la onda R, con control de volumen y silenciamiento.
-- **Herramienta Caliper Electrónica:**
-  - Calibradores interactivos en pantalla para medir intervalos en milisegundos ($\Delta t$, con cálculo de FC instantánea $60000 / \Delta t$) y amplitud en milivoltios ($\Delta V$).
-- **Ficha Electrofisiológica Integral:**
-  - Morfología de ondas (P, QRS, ST, T), intervalos PR, QRS y QTc.
-  - Fisiopatología, etiología y diagnóstico diferencial.
-  - Guías de tratamiento médico basadas en protocolos ACLS de la American Heart Association (AHA) y European Resuscitation Council (ERC).
+| Módulo | Actividad |
+| --- | --- |
+| Aprendizaje | Explorar 27 patrones y un escenario adicional de asistolia. Alternar entre el barrido dinámico y la tira de seis segundos, consultar fichas y usar el compás electrónico. |
+| Clasificación cardiovascular | Comparar casos ficticios con un formulario de 11 variables y un gráfico radar de seis ejes. El módulo utiliza los valores tabulares del formulario. |
+| Práctica de ritmos | Identificar el patrón de una tira sintética en un desafío de 60 segundos, consultar los criterios del ritmo y abrir ese patrón en el atlas mediante el modo Prep. |
 
----
+## Método de síntesis y medición
 
-### 2. Ventana 2: HEART DISEASE PREDICTION (Algoritmo de Riesgo Coronario)
-- **Formulario de 10 Parámetros Clínicos Validados (Dataset Cleveland / UCI):**
-  1. Edad (Años)
-  2. Sexo Biológico (Masculino / Femenino)
-  3. Tipo de Dolor Torácico (Asintomático, Angina Atípica, Dolor No Anginoso, Angina Típica)
-  4. Presión Arterial Sistólica en Reposo (mmHg)
-  5. Colesterol Sérico Total (mg/dL)
-  6. Glucemia en Ayunas (> 120 mg/dL: Sí / No)
-  7. ECG en Reposo (Normal, Alteración ST-T, Hipertrofia Ventricular Izquierda)
-  8. Frecuencia Cardíaca Máxima Alcanzada en Esfuerzo (lpm)
-  9. Angina Inducida por Esfuerzo (Sí / No)
-  10. Depresión del Segmento ST por Ejercicio (Oldpeak en mm) y Pendiente del ST (Slope)
-- **Estratificación y Gráficos Multivariables:**
-  - Probabilidad de riesgo en porcentaje y categoría clínica (Bajo, Moderado, Alto, Crítico).
-  - **Gráfico Radar / Spider Plot:** 6 ejes normalizados comparando el perfil del paciente con los umbrales de referencia fisiológica.
-  - **Definición Estructurada de Patología:** Código CIE-10 (ej. *I25.1 Cardiopatía Isquémica Crónica*).
-  - **Recomendaciones Médicas AHA/ACC:** Medidas no farmacológicas de estilo de vida, prescripción sugerida de estatinas, antiagregantes e inhibidores del SRAA, y protocolos de seguimiento.
-  - **Presets Clínicos Rápidos:** Casos representativos de bajo riesgo, riesgo moderado y riesgo crítico para demostración ágil.
+Para los patrones con complejos identificables, el generador combina componentes gaussianos que representan las ondas P, Q, R, S y T. Cada componente tiene un centro temporal, un ancho y una amplitud. El ritmo modifica el calendario de activaciones, la morfología o el acoplamiento entre activación auricular y ventricular. La fibrilación ventricular y la asistolia usan expresiones específicas del simulador.
 
----
+Las tiras se generan a **250 Hz**, con un intervalo de **4 ms** entre muestras. Una tira de seis segundos contiene **1 500 muestras**. El generador devuelve tiempos en segundos, amplitudes en milivoltios e índices de onda R cuando corresponde. Las marcas R provienen de la síntesis y sirven como referencia del ejercicio. El monitor dinámico genera su propio trazado y puede emitir un tono de telemetría sintético asociado al evento de latido.
 
-### 3. Ventana 3: GAME (Simulador Clínico SkillStat 6-Second Challenge)
-- **Réplica Fiel del Formato SkillStat:**
-  - Botón "Iniciar Juego / Play" con temporizador de cuenta regresiva de 60 segundos.
-  - Presentación aleatoria y anónima de ritmos de la biblioteca de 27 trazados.
-  - Panel interactivo de diagnóstico clasificado en 5 columnas por familias electrofisiológicas.
-  - Métricas en tiempo real: `# Intentos`, `# Aciertos`, `% Precisión`, `Racha Actual` y `Mejor Racha`.
-  - **Retroalimentación Pedagógica Inmediata:** Validación positiva o alerta correctiva explicando el criterio diagnóstico clave.
-  - **Modo Prep Integrado:** Un botón directo permite saltar a la Ventana 1 con el ritmo actual preseleccionado para estudio y medición con calipers.
+Si se cuentan $N$ complejos QRS en seis segundos, la estimación es $10N$ latidos por minuto. Para dos ondas R consecutivas separadas por $\Delta t$ milisegundos, la frecuencia correspondiente al intervalo es $60\,000/\Delta t$ latidos por minuto. Por ejemplo, un intervalo R–R de 1 000 ms corresponde a 60 latidos por minuto. Las lecturas del compás son aproximaciones en pantalla. La cuadrícula, el trazado y el compás emplean escalas gráficas propias, por lo que el valor nominal de 25 mm/s y 10 mm/mV sirve como referencia didáctica.
 
----
+Implementaciones de referencia en el repositorio [Python](backend/app/core/ecg_synthesizer.py), [TypeScript](frontend/src/services/ecgSynthesizerClient.ts) y [monitor dinámico](frontend/src/components/ecg/DynamicECGCanvas.tsx).
 
-## 📁 Estructura del Repositorio
+## Clasificación cardiovascular y alcance
 
-```text
-webpage/
-├── backend/
-│   ├── app/
-│   │   ├── __init__.py
-│   │   ├── main.py                    # Entrypoint FastAPI con CORS
-│   │   ├── api/
-│   │   │   ├── routes_rhythms.py      # Catálogo de arritmias y síntesis bioeléctrica
-│   │   │   ├── routes_prediction.py   # Algoritmo ML y log-odds clínico de riesgo
-│   │   │   └── routes_game.py         # Desafíos SkillStat y verificación
-│   │   ├── core/
-│   │   │   ├── ecg_synthesizer.py     # Generador paramétrico P-QRS-T Gaussiano
-│   │   │   └── ml_classifier.py       # Modelo supervisado Scikit-Learn
-│   │   └── data/
-│   │       ├── rhythms_catalog.json   # Base de conocimiento electrofisiológico
-│   │       └── cleveland_heart.csv    # Dataset UCI de referencia
-│   ├── requirements.txt
-│   └── tests/
-│       └── test_api.py                # Suite de pruebas automatizadas
-├── frontend/
-│   ├── index.html
-│   ├── package.json
-│   ├── vite.config.ts
-│   ├── tailwind.config.js
-│   └── src/
-│       ├── main.tsx
-│       ├── App.tsx
-│       ├── types/ecg.ts
-│       ├── data/rhythmsData.ts        # Catálogo cliente de 27 ritmos
-│       ├── services/
-│       │   ├── api.ts                 # Cliente API con tolerancia a fallos
-│       │   ├── soundService.ts        # Web Audio API con oscilador senoidal
-│       │   └── ecgSynthesizerClient.ts# Síntesis local a 60 FPS
-│       ├── components/
-│       │   ├── layout/Header.tsx
-│       │   ├── layout/TelemetryBar.tsx
-│       │   ├── ecg/DynamicECGCanvas.tsx
-│       │   ├── ecg/StaticECGCanvas.tsx
-│       │   └── ecg/CaliperTool.tsx    # Caliper para medir ms y mV
-│       └── views/
-│           ├── LearningView.tsx       # Ventana 1
-│           ├── PredictionView.tsx     # Ventana 2
-│           └── GameView.tsx           # Ventana 3
-├── standalone/
-│   └── index.html                     # Distribución portable cero dependencias
-├── docs/
-│   ├── DOCUMENTO_MAESTRO_INSTRUCCIONES_Y_CONTENIDO_COMPLETO.md # Manual maestro con todo el texto, tablas y guía de estilo
-│   ├── Manual_Usuario_ECG_Sim.md      # Manual completo listo para exportar a PDF
-│   └── Presentacion_Defensa_ECG.md    # Estructura diapositiva a diapositiva para PPT
-├── build_and_test.bat                 # Script de compilacion frontend y pruebas unitarias (CMD)
-├── build_and_test.ps1                 # Script de compilacion frontend y pruebas unitarias (PowerShell)
-├── run.bat                            # Iniciador en un solo clic para Windows
-├── setup_git_github.bat               # Script para subir a GitHub privado (CMD)
-├── setup_git_github.ps1               # Script para subir a GitHub privado (PowerShell)
-├── .gitignore
-└── README.md
+- **En GitHub Pages**, el navegador suma puntuaciones por variable y aplica una transformación logística. Los umbrales de la interfaz agrupan el resultado para comparar ejemplos.
+- **Con FastAPI**, el servidor intenta ajustar una regresión logística sobre el [CSV local](backend/app/data/cleveland_heart.csv). El archivo tiene 88 filas, 11 predictores y una etiqueta binaria `target`. Si falla el ajuste o la inferencia, el servidor recurre al cálculo heurístico.
+- **Procedencia y evaluación.** La colección *Heart Disease* de UCI es una referencia para el esquema de variables. El repositorio carece de un registro de procedencia y recodificación por fila que permita atribuir el CSV a la cohorte completa de Cleveland. El código ajusta el modelo con las filas disponibles y carece de una evaluación independiente de discriminación, calibración o generalización. [Referencia de UCI](https://doi.org/10.24432/C52P4X).
+
+El proyecto está destinado a docencia. Utiliza los casos de ejemplo y las señales sintéticas para practicar la interpretación del trazado y comparar salidas del clasificador. Quedan fuera de su alcance el diagnóstico, el pronóstico y las decisiones terapéuticas para pacientes. La regresión logística recibe las 11 variables tabulares del formulario y el simulador de ECG genera las señales por separado.
+
+## Ejecución local
+
+El despliegue de GitHub Pages publica el frontend de React. Para ejecutar también la API, usa dos terminales de PowerShell desde la raíz del repositorio. Usa Node.js 20, la versión configurada en el [flujo de despliegue](.github/workflows/deploy-pages.yml), y Python 3.12 como entorno de referencia.
+
+**Terminal 1 · API**
+
+```powershell
+cd backend
+python -m venv venv
+.\venv\Scripts\python.exe -m pip install -r requirements.txt
+.\venv\Scripts\python.exe -m uvicorn app.main:app --host 127.0.0.1 --port 8000
 ```
 
----
+**Terminal 2 · Interfaz**
 
-## 🚀 Puesta en Marcha Rápida
+```powershell
+cd frontend
+npm.cmd ci
+npm.cmd run dev
+```
 
-### Opción 1: Lanzador Automático Windows (Recomendado)
-Hacer doble clic en `run.bat` en la raíz del proyecto. El script verificará los entornos, levantará el backend en el puerto `8000`, el frontend en el puerto `5173` y abrirá la aplicación en el navegador.
+Abre [la interfaz local](http://localhost:5173/) o [la documentación OpenAPI](http://127.0.0.1:8000/docs). En Windows también está disponible el lanzador [run.bat](run.bat). Para una demostración sin instalar Node.js ni Python, abre [standalone/index.html](standalone/index.html) desde una copia local. Esa versión carga estilos, fuentes e iconos externos.
 
-### Opción 2: Modo Portable Autónomo (Offline sin dependencias)
-Si se requiere hacer una demostración inmediata en una máquina sin Node.js o Python:
-- Abrir directamente con doble clic el archivo `standalone/index.html` en Chrome, Edge o Firefox.
+## Verificación técnica
 
-### Opción 3: Verificación y Pruebas Unitarias
-- Ejecutar con doble clic `build_and_test.bat` (o en PowerShell: `.\build_and_test.ps1`) para verificar que la compilación de TypeScript pase con 0 errores y que las pruebas de pytest del backend se ejecuten.
+Desde la raíz del repositorio, después de instalar las dependencias:
 
-### Opción 4: Manual por Terminal
-1. **Backend:**
-   ```powershell
-   cd backend
-   pip install -r requirements.txt
-   python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 --reload
-   ```
-2. **Frontend:**
-   ```powershell
-   cd frontend
-   npm install
-   npm run dev
-   ```
+```powershell
+npm.cmd --prefix frontend run build
+.\backend\venv\Scripts\python.exe -m pytest backend/tests -q
+```
 
----
+La compilación verifica TypeScript y genera `frontend/dist/`. Las pruebas funcionales cubren el catálogo, la generación de trazados, respuestas del clasificador y la verificación del desafío.
 
-## 🔒 Instrucciones para Subir a Repositorio Privado de GitHub
+Para una comprobación visual, abre el ritmo sinusal normal, observa el barrido durante varios latidos y cambia a la tira de seis segundos. Compara el conteo de complejos con la estimación de frecuencia y usa el compás entre dos marcas R. En el modo de práctica, responde un desafío y comprueba la transición al atlas con el modo Prep.
 
-Para subir el proyecto a su cuenta de GitHub de manera privada:
+## Documentación
 
-1. **Método Automático con Script:**
-   - Ejecutar con doble clic `setup_git_github.bat` y seguir las instrucciones en pantalla.
-
-2. **Método Manual por Terminal:**
-   ```powershell
-   # Inicializar git y añadir archivos
-   git init
-   git add .
-   git commit -m "feat: initial release of CardioSim B2B system"
-   git branch -M main
-
-   # Conectar con su repositorio privado creado en GitHub
-   git remote add origin https://github.com/<SU_USUARIO>/<SU_REPOSITORIO_PRIVADO>.git
-   git push -u origin main
-   ```
-
----
-
-## 📄 Entregables Académicos de Examen
-
-- **Documento Maestro con Contenido Íntegro y Guía de Estilo:** [`docs/DOCUMENTO_MAESTRO_INSTRUCCIONES_Y_CONTENIDO_COMPLETO.md`](file:///c:/Users/Pc/Desktop/FISIOLOGIA%20II/webpage/docs/DOCUMENTO_MAESTRO_INSTRUCCIONES_Y_CONTENIDO_COMPLETO.md) con el 100% del texto, tablas de los 27 ritmos, biofísica del dipolo y pautas para generar en Word/Docs/PDF/Gamma.
-- **Manual de Usuario de la Aplicación Web:** Formato Markdown detallado en [`docs/Manual_Usuario_ECG_Sim.md`](file:///c:/Users/Pc/Desktop/FISIOLOGIA%20II/webpage/docs/Manual_Usuario_ECG_Sim.md) para exportación a PDF.
-- **Presentación para la Defensa Oral:** Guión diapositiva por diapositiva en [`docs/Presentacion_Defensa_ECG.md`](file:///c:/Users/Pc/Desktop/FISIOLOGIA%20II/webpage/docs/Presentacion_Defensa_ECG.md) con notas del orador y preguntas anticipadas del jurado docente.
+- [Manual de usuario](docs/Manual_Usuario_ECG_Sim.md)
+- [Guion para la defensa oral](docs/Presentacion_Defensa_ECG.md)
+- [Documento maestro y catálogo de ritmos](docs/DOCUMENTO_MAESTRO_INSTRUCCIONES_Y_CONTENIDO_COMPLETO.md)
